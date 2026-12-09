@@ -16,6 +16,7 @@ export const PROCGEN_BIOMES: ProcgenBiome[] = [
   "mountain",
   "coastal",
   "urban",
+  "market",
 ];
 
 /**
@@ -32,7 +33,8 @@ const STEMS: [ProcgenBiome, string[]][] = [
   ["swamp", ["swamp", "bog", "marsh", "=fen", "=fens", "болот", "топь", "трясин"]],
   ["desert", ["desert", "dune", "pyramid", "sand", "oasis", "пустын", "бархан", "пирамид", "песк", "песок", "оазис"]],
   ["coastal", ["coast", "ship", "dock", "harbor", "harbour", "=sea", "=seas", "seaside", "beach", "shore", "pier", "=port", "=ports", "берег", "побереж", "корабл", "пристан", "=порт", "море", "морск", "залив", "пляж"]],
-  ["urban", ["urban", "city", "street", "town", "village", "market", "square", "alley", "город", "улиц", "деревн", "сел", "рын", "площад", "переул"]],
+  ["market", ["market", "bazaar", "=fair", "рынок", "рынк", "рыноч", "базар", "ярмарк", "торгова", "торговы", "торгово", "торговл"]],
+  ["urban", ["urban", "city", "street", "town", "village", "square", "alley", "город", "улиц", "деревн", "сел", "площад", "переул"]],
   ["mountain", ["mountain", "chasm", "cliff", "bridge", "hill", "peak", "=pass", "гор", "ущел", "скал", "перевал", "утёс", "утес", "мост", "холм"]],
   ["forest", ["forest", "wood", "bandit", "spider", "jungle", "field", "battlefield", "road", "plain", "grass", "meadow", "river", "farm", "country", "лес", "рощ", "чащ", "дорог", "тракт", "поле", "полян", "луг", "рек", "равнин", "ферм"]],
   ["dungeon", ["dungeon", "prison", "jail", "crypt", "tomb", "sewer", "tower", "castle", "temple", "graveyard", "arena", "ruin", "hall", "house", "office", "lab", "library", "manor", "mansion", "building", "подземел", "тюрь", "склеп", "гробниц", "канализ", "башн", "замк", "замок", "храм", "кладбищ", "арен", "руин", "здани", "зал", "особняк", "библиотек"]],
@@ -75,6 +77,7 @@ export const DECOR_CELL: Record<DecorKind, CellKind | null> = {
   cart: "cover",
   well: "obstacle",
   stall: "cover",
+  fountain: "obstacle",
   chair: null,
   bench: null,
   stool: null,
@@ -97,4 +100,5 @@ export const BIOME_NAMES: Record<ProcgenBiome, string> = {
   mountain: "Горный перевал",
   coastal: "Побережье",
   urban: "Городские улицы",
+  market: "Городской рынок",
 };

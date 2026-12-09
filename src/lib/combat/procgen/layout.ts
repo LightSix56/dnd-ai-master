@@ -14,7 +14,8 @@ export type ProcgenBiome =
   | "snow"
   | "mountain"
   | "coastal"
-  | "urban";
+  | "urban"
+  | "market";
 
 export type DecorKind =
   | "boulder"
@@ -41,6 +42,7 @@ export type DecorKind =
   | "stool"
   | "hearth"
   | "bed"
+  | "fountain"
   | "door"
   | "window";
 
@@ -55,6 +57,8 @@ export interface Decor {
   h?: number;
   /** Вдоль какой стены стоит дверь или окно, куда развёрнут стул */
   dir?: "h" | "v";
+  /** Вариант оформления (цвет навеса у прилавка); без него рисуется как раньше */
+  tone?: number;
 }
 
 /** Область карты (зал, комната, край открытой местности) — в клетках */

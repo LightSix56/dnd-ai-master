@@ -68,4 +68,5 @@ export const PALETTES: Record<ProcgenBiome, Palette> = {
   mountain: { groundA: "caveFloorA", groundB: "grassA", groundMix: 0.4, solid: "rock", solidTexture: "caveRock", road: { texture: "dirtPath", width: 1.4 }, liquid: "water", ambientOcclusion: 0.8, vignette: 0.3, solidLight: 1.45 },
   coastal: { groundA: "sandA", groundB: "sandB", groundMix: 0.6, solid: "rock", solidTexture: "caveRock", liquid: "sea", ambientOcclusion: 0.4, vignette: 0.2 },
   urban: { groundA: "cobble", groundB: "stoneTiles", groundMix: 0.3, solid: "roof", solidTexture: "roof", liquid: "water", ambientOcclusion: 0.7, vignette: 0.25 },
+  market: { groundA: "cobble", groundB: "dirtPath", groundMix: 0.35, solid: "roof", solidTexture: "roof", liquid: "water", ambientOcclusion: 0.7, vignette: 0.25 },
 };

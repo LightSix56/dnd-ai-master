@@ -95,9 +95,9 @@ describe("resolveProcgenBiome: свободные описания мастер�
 describe("procgen-ссылки всех биомов", () => {
   it("ссылка разбирается обратно для каждого биома", () => {
     for (const biome of PROCGEN_BIOMES) {
-      expect(parseProcgenUrl(formatProcgenUrl(5, biome))).toEqual({ biome, seed: 5, version: 1 });
+      expect(parseProcgenUrl(formatProcgenUrl(5, biome))).toEqual({ biome, seed: 5, version: 2 });
     }
-    expect(formatProcgenUrl(5)).toBe("procgen:cave?seed=5&v=1");
+    expect(formatProcgenUrl(5)).toBe("procgen:cave?seed=5&v=2");
     expect(parseProcgenUrl("procgen:volcano?seed=1&v=1")).toBeNull();
   });
 });

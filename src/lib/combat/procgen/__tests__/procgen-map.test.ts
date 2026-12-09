@@ -151,9 +151,14 @@ describe("mergeToElements", () => {
 
 describe("procgen-ссылки", () => {
   it("разбирает свою ссылку и отвергает чужие", () => {
-    expect(formatProcgenUrl(12)).toBe("procgen:cave?seed=12&v=1");
+    expect(formatProcgenUrl(12)).toBe("procgen:cave?seed=12&v=2");
+    expect(formatProcgenUrl(12, "cave", 1)).toBe("procgen:cave?seed=12&v=1");
     expect(parseProcgenUrl("procgen:cave?seed=12&v=1")).toEqual({ biome: "cave", seed: 12, version: 1 });
-    for (const bad of ["procgen:cave?v=1", "procgen:volcano?seed=1&v=1", "procgen:cave?seed=1&v=2", "/maps/cave.jpg", undefined, null, ""]) {
+    expect(parseProcgenUrl("procgen:cave?seed=12&v=2")).toEqual({ biome: "cave", seed: 12, version: 2 });
+    // Рынка в v=1 не было
+    expect(parseProcgenUrl("procgen:market?seed=1&v=1")).toBeNull();
+    expect(parseProcgenUrl("procgen:market?seed=1&v=2")).toEqual({ biome: "market", seed: 1, version: 2 });
+    for (const bad of ["procgen:cave?v=1", "procgen:volcano?seed=1&v=1", "procgen:cave?seed=1&v=3", "/maps/cave.jpg", undefined, null, ""]) {
       expect(parseProcgenUrl(bad as string | undefined)).toBeNull();
     }
   });

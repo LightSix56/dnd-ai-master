@@ -1,10 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { generateProcgenMap, parseProcgenUrl, GENERATORS } from "../index";
+import { generateProcgenMap, parseProcgenUrl, GENERATORS_V2 } from "../index";
 import type { ProcgenBiome } from "../layout";
 import type { TacticalMapPreset } from "../../maps/types";
 
 /** Биомы со своими генераторами — пополняется по мере появления генераторов */
-export const BIOMES_UNDER_TEST: ProcgenBiome[] = ["lava", "dungeon", "tavern", "forest", "swamp", "desert", "snow", "mountain", "coastal", "urban"];
+export const BIOMES_UNDER_TEST: ProcgenBiome[] = ["lava", "dungeon", "tavern", "forest", "swamp", "desert", "snow", "mountain", "coastal", "urban", "market"];
 
 const W = 24;
 const H = 16;
@@ -68,7 +68,7 @@ describe.each(BIOMES_UNDER_TEST)("биом %s", (biome) => {
         expect(enemyKeys.has(`${c.x},${c.y}`), tag).toBe(false);
       }
 
-      const layout = GENERATORS[biome]!(parseProcgenUrl(map.backgroundUrl)!.seed);
+      const layout = GENERATORS_V2[biome]!(parseProcgenUrl(map.backgroundUrl)!.seed);
       for (const area of layout.areas) {
         let best = "";
         let bestD = Infinity;

@@ -230,12 +230,45 @@ function drawDecor(ctx: CanvasRenderingContext2D, rng: Rng, d: Decor, cellPx: nu
       return;
     }
     case "stall": {
-      const b = rectDecor(ctx, d, cellPx, "rgb(200,190,170)", "rgb(90,70,50)");
-      const stripes = 6;
-      for (let k = 0; k < stripes; k += 2) {
-        ctx.fillStyle = "rgba(170,40,40,0.85)";
-        ctx.fillRect(b.x + (b.w / stripes) * k, b.y, b.w / stripes, b.h);
+      if (d.tone === undefined) {
+        const b = rectDecor(ctx, d, cellPx, "rgb(200,190,170)", "rgb(90,70,50)");
+        const stripes = 6;
+        for (let k = 0; k < stripes; k += 2) {
+          ctx.fillStyle = "rgba(170,40,40,0.85)";
+          ctx.fillRect(b.x + (b.w / stripes) * k, b.y, b.w / stripes, b.h);
+        }
+        return;
       }
+      // Прилавок с полосатым навесом: цвет по d.tone, полосы вдоль длинной стороны
+      const b = rectDecor(ctx, d, cellPx, "rgb(214,204,184)", "rgb(70,48,30)");
+      const AWNING = ["rgb(178,44,44)", "rgb(52,92,160)", "rgb(60,126,70)", "rgb(206,150,40)", "rgb(122,64,138)", "rgb(206,100,40)"];
+      const lengthwise = b.w >= b.h;
+      const stripes = Math.max(4, Math.round((lengthwise ? b.w : b.h) / (cellPx * 0.3)) & ~1);
+      for (let k = 0; k < stripes; k += 2) {
+        ctx.fillStyle = AWNING[d.tone % AWNING.length];
+        if (lengthwise) ctx.fillRect(b.x + (b.w / stripes) * k, b.y, b.w / stripes, b.h);
+        else ctx.fillRect(b.x, b.y + (b.h / stripes) * k, b.w, b.h / stripes);
+      }
+      // Свет с одной стороны и кромка навеса
+      const shade = lengthwise ? ctx.createLinearGradient(0, b.y, 0, b.y + b.h) : ctx.createLinearGradient(b.x, 0, b.x + b.w, 0);
+      shade.addColorStop(0, "rgba(255,255,255,0.18)");
+      shade.addColorStop(1, "rgba(0,0,0,0.28)");
+      ctx.fillStyle = shade;
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+      ctx.strokeStyle = "rgba(40,24,12,0.9)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(b.x, b.y, b.w, b.h);
+      return;
+    }
+    case "fountain": {
+      // d.x, d.y — левый верхний угол квадрата w×h клеток
+      const cx = (d.x + (d.w ?? 2) / 2) * cellPx;
+      const cy = (d.y + (d.h ?? 2) / 2) * cellPx;
+      const R = (Math.min(d.w ?? 2, d.h ?? 2) / 2) * cellPx * 0.92;
+      shadow(ctx, cx, cy, R * 1.05, R * 0.95, 0.4);
+      blob(ctx, cx, cy, R, "rgb(190,185,172)", "rgb(96,90,82)");
+      blob(ctx, cx, cy, R * 0.78, "rgb(70,130,170)", "rgb(30,70,110)");
+      blob(ctx, cx, cy, R * 0.22, "rgb(200,196,184)", "rgb(110,104,94)");
       return;
     }
     case "chair": {
